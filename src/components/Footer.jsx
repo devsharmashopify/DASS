@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="footer-brand">
             <p className="footer-logo">DASS<span className="signal-dot">.</span></p>
             <p className="footer-tagline">
-              Engineering multi-tenant SaaS platforms, custom e-commerce integrations, and automated algo-trading systems with zero bloat.
+              Dev Sharma — independent software developer building practical commerce, software and automation systems.
             </p>
             <div className="footer-social">
               <a href="https://wa.me/918126641977" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="social-link">
@@ -58,7 +58,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p className="copyright">&copy; {currentYear} DASS. Built by hand with zero bloat.</p>
+          <p className="copyright">&copy; {currentYear} DASS. Independent portfolio.</p>
           <p className="footer-note">
             <Link to="/contact">Privacy</Link> · <Link to="/contact">Terms</Link>
           </p>

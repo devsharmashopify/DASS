@@ -4,7 +4,7 @@ import { gsap } from 'gsap'
 
 import Navigation from './components/Navigation'
 import Footer from './components/Footer'
-import ScrollOrb from './components/ScrollOrb'
+
 import ScrollToTop from './components/ScrollToTop'
 
 import HomePage from './pages/HomePage'
@@ -15,6 +15,7 @@ import BlogPage from './pages/BlogPage'
 import ContactPage from './pages/ContactPage'
 
 import './App.css'
+import './Portfolio.css'
 
 function App() {
   useEffect(() => {
@@ -30,7 +31,7 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <ScrollOrb />
+
       <Navigation />
       
       <main id="main-content">

@@ -81,12 +81,12 @@ export default function WhatIBuild() {
           <p>Built on real production systems like SAVIcommerce & DASS Algo. Battle-tested APIs, multi-tenant databases, and enterprise security.</p>
         </header>
 
-        <div className="services-grid">
+        <div className="services-grid services-grid-2">
           {services.map((service) => (
             <article key={service.title} className={`service-card card ${service.popular ? 'popular-card' : ''}`}>
               {service.popular && (
                 <div className="popular-badge">
-                  <span>⚡ FLAGSHIP SUIT</span>
+                  <span>⚡ FLAGSHIP SUITE</span>
                 </div>
               )}
               

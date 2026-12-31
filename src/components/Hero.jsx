@@ -1,8 +1,6 @@
 import { useRef, useLayoutEffect, useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const typewriterWords = ['Website', 'Shopify Store', 'Custom Web App', 'SaaS Platform', 'Automation System']
 
@@ -65,7 +63,7 @@ export default function Hero() {
       .fromTo(statsRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, clearProps: 'transform' }, '-=0.3')
 
     return () => {
-      ScrollTrigger.getAll().forEach(t => t.kill())
+      tl.kill()
     }
   }, [])
 
@@ -115,12 +113,12 @@ export default function Hero() {
                 </svg>
                 <span>WhatsApp Chat</span>
               </a>
-              <a href="#work" className="btn btn-secondary">
+              <Link to="/work" className="btn btn-secondary">
                 <span>Explore Work</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
-              </a>
+              </Link>
             </div>
 
             <div ref={statsRef} className="hero-stats-grid" style={{ marginTop: '28px' }} aria-label="Key performance metrics">
@@ -139,7 +137,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="hero-graph-wrapper" aria-hidden="true">
+          <div className="hero-graph-wrapper">
             <div className="hero-tech-window">
               <div className="window-bar">
                 <div className="window-dots">

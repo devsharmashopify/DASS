@@ -59,7 +59,8 @@ function EnergyOrb() {
       .to(group.scale, { x: 0.4, y: 0.4, z: 0.4, ease: 'power2.inOut' })
 
     return () => {
-      ScrollTrigger.getAll().forEach(t => t.kill())
+      tl.scrollTrigger?.kill()
+      tl.kill()
     }
   }, [])
 
@@ -154,6 +155,7 @@ export default function ScrollOrb() {
       }}
     >
       <Canvas
+        dpr={[1, 1.5]}
         gl={{ antialias: true, alpha: true }}
         camera={{ position: [0, 0, 4.5], fov: 45 }}
         style={{ width: '100%', height: '100%' }}

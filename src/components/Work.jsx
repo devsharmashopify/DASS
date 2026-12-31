@@ -1,4 +1,4 @@
-import { useState, useRef, useLayoutEffect } from 'react'
+import { useState, useRef, useLayoutEffect, useEffect } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -115,6 +115,17 @@ export default function Work() {
   const cardsRef = useRef([])
   const [selectedProject, setSelectedProject] = useState(null)
 
+  useEffect(() => {
+    if (!selectedProject) return
+    const handleKey = (e) => { if (e.key === 'Escape') setSelectedProject(null) }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', handleKey)
+    }
+  }, [selectedProject])
+
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       const targets = cardsRef.current.filter(Boolean)
@@ -128,8 +139,8 @@ export default function Work() {
         stagger: 0.12,
         scrollTrigger: {
           trigger: '.work-section',
-          start: 'top 80%',
-          toggleActions: 'play none none reverse',
+          start: 'top 90%',
+          toggleActions: 'play none none none',
         },
       })
     })

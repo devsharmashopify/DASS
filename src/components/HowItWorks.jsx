@@ -58,8 +58,8 @@ export default function HowItWorks() {
         stagger: 0.12,
         scrollTrigger: {
           trigger: '.process-section',
-          start: 'top 80%',
-          toggleActions: 'play none none reverse',
+          start: 'top 90%',
+          toggleActions: 'play none none none',
         },
       })
     })

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 const blogPosts = [
   {
@@ -106,8 +106,19 @@ const blogPosts = [
 export default function BlogPage() {
   const [selectedPost, setSelectedPost] = useState(null)
 
+  useEffect(() => {
+    if (!selectedPost) return
+    const handleKey = (e) => { if (e.key === 'Escape') setSelectedPost(null) }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', handleKey)
+    }
+  }, [selectedPost])
+
   return (
-    <div className="page-wrapper" style={{ paddingTop: '80px' }}>
+    <div className="page-wrapper subpage-wrapper">
       <section className="services" aria-labelledby="blog-title">
         <div className="container">
           <header className="section-header">
@@ -118,7 +129,7 @@ export default function BlogPage() {
             <p>Deep dives into multi-tenant SaaS design, Zerodha KiteConnect algo trading, Wayfair GraphQL integrations, and high-performance web optimization.</p>
           </header>
 
-          <div className="services-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)', gap: '32px' }}>
+          <div className="services-grid services-grid-2">
             {blogPosts.map((post) => (
               <article key={post.id} className="service-card card" style={{ height: '100%' }}>
                 <div className="service-top">

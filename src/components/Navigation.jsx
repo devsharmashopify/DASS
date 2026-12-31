@@ -11,6 +11,24 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false)
+    }
+    const handleResize = () => {
+      if (window.innerWidth > 900) setMobileMenuOpen(false)
+    }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('resize', handleResize)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [mobileMenuOpen])
+
   const navLinks = [
     { to: '/', label: 'Home' },
     { to: '/services', label: 'Services' },
@@ -43,8 +61,17 @@ export default function Navigation() {
           <span className="hamburger" aria-hidden="true">
             <span className={`hamburger-line ${mobileMenuOpen ? 'open' : ''}`} />
             <span className={`hamburger-line ${mobileMenuOpen ? 'open' : ''}`} />
+            <span className={`hamburger-line ${mobileMenuOpen ? 'open' : ''}`} />
           </span>
         </button>
+
+        {mobileMenuOpen && (
+          <div
+            className="nav-backdrop"
+            aria-hidden="true"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+        )}
 
         <ul id="nav-menu" className={`nav-menu ${mobileMenuOpen ? 'nav-menu-open' : ''}`} role="menubar">
           {navLinks.map((link) => (
